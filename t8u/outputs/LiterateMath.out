@@ -1,0 +1,69 @@
+== 1. Real vs analytic signal, N = 64, 5 cycles ==
+ cos(5t) has bins: [5,59]  (5 and 64-5 = -5: both directions)
+ e^{i5t} has bins: [5]  (only +5: one direction)
+ orthogonality: mean of cos*sin over the period = 0.0e0
+
+== 2. Logistic fixed points ==
+ r = 2.50: x* = 0.600000, f'(x*) = -0.50, orbit after 2000 steps = 0.600000 -> converges to x*
+ r = 2.90: x* = 0.655172, f'(x*) = -0.90, orbit after 2000 steps = 0.655172 -> converges to x*
+ r = 3.20: x* = 0.687500, f'(x*) = -1.20, orbit after 2000 steps = 0.799455 -> does not settle on x*
+
+== 3. Two-path interference: p = |a + b|^2 with a = b e^{i phi} = 1/sqrt 2 ==
+ phi = 0.00 rad: quantum p = 1.0000, classical (add probabilities) = 0.5000
+ phi = 1.57 rad: quantum p = 0.5000, classical (add probabilities) = 0.5000
+ phi = 3.14 rad: quantum p = 0.0000, classical (add probabilities) = 0.5000
+
+== 6. Arcs: hyperbolic (Poincare disk) vs spherical (great circle) ==
+ disk distance 0 -> (0.50,0) = 1.099 (Euclidean 0.50)
+ disk distance 0 -> (0.90,0) = 2.944 (Euclidean 0.90)
+ disk distance 0 -> (0.99,0) = 5.293 (Euclidean 0.99)
+ great circle New York -> London = 5570 km (sphere R = 6371 km)
+
+== 7. Pendulum, velocity Verlet: 10000 steps forward, flip v, 10000 back ==
+ after forward: q = 0.896332; after reverse: q = 1.000000000000010, p = -3.28e-14 (start q = 1, p = 0)
+ doubling map 2x mod 1: x = 0.25 and x = 0.75 both map to 0.5, so 'back' is ambiguous.
+
+== 9. Dyadic vs logistic ==
+ t = 0.1000: L(h(t)) = 0.345491502813, h(D(t)) = 0.345491502813
+ t = 0.1230: L(h(t)) = 0.487434952278, h(D(t)) = 0.487434952278
+ t = 0.3700: L(h(t)) = 0.531395259765, h(D(t)) = 0.531395259765
+ t = 0.4142: L(h(t)) = 0.263540058536, h(D(t)) = 0.263540058536
+ Double orbit of 2t mod 1 from 0.1000 reaches exactly 0 at step 55
+ Double orbit of 2t mod 1 from 0.3000 reaches exactly 0 at step 54
+ Double orbit of 2t mod 1 from 0.7071 reaches exactly 0 at step 53
+ logistic orbit (20000 pts) histogram vs density mass per bin:
+  [0.0,0.1): sim 0.1989, theory 0.2048, uniform 0.1000
+  [0.1,0.2): sim 0.0916, theory 0.0903, uniform 0.1000
+  [0.2,0.3): sim 0.0768, theory 0.0738, uniform 0.1000
+  [0.3,0.4): sim 0.0658, theory 0.0669, uniform 0.1000
+  [0.4,0.5): sim 0.0622, theory 0.0641, uniform 0.1000
+  [0.5,0.6): sim 0.0648, theory 0.0641, uniform 0.1000
+  [0.6,0.7): sim 0.0700, theory 0.0669, uniform 0.1000
+  [0.7,0.8): sim 0.0722, theory 0.0738, uniform 0.1000
+  [0.8,0.9): sim 0.0914, theory 0.0903, uniform 0.1000
+  [0.9,1.0): sim 0.2062, theory 0.2048, uniform 0.1000
+
+== 10. log2 5 ==
+ log2 5 = 2.321928, log2 10 = 3.321928, bits for a 6-digit decimal = 19.93
+
+== 11. n-TET error vs just ratios (cents) ==
+ 12-TET: 3/2   +1.96, 5/4  -13.69, 7/4  -31.17
+ 19-TET: 3/2   +7.22, 5/4   +7.37, 7/4  +21.46
+ 22-TET: 3/2   -7.14, 5/4   +4.50, 7/4  -12.99
+ 31-TET: 3/2   +5.18, 5/4   -0.78, 7/4   +1.08
+ 41-TET: 3/2   -0.48, 5/4   +5.83, 7/4   +2.97
+ 53-TET: 3/2   +0.07, 5/4   +1.41, 7/4   -4.76
+ 72-TET: 3/2   +1.96, 5/4   +2.98, 7/4   +2.16
+
+== 12. PCM noise floor ==
+ 16-bit SNR = 98.08 dB, 24-bit = 146.24 dB; mixing 16 tracks adds 12.04 dB of noise
+
+== 13. Gibbs overshoot for a +-1 square wave ==
+ N =   11: max partial sum = 1.1810 (limit 1.1790), Fejer-averaged max = 0.9327
+ N =  101: max partial sum = 1.1789 (limit 1.1790), Fejer-averaged max = 0.9323
+ N =  401: max partial sum = 1.1790 (limit 1.1790), Fejer-averaged max = 0.9314
+
+== Commas ==
+ Pythagorean comma (3/2)^12 / 2^7 = 1.0136 -> 23.46 cents
+ syntonic comma 81/80 -> 21.51 cents
+ octaves per decade = log2 10 = 3.3219

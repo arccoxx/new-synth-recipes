@@ -60,3 +60,20 @@ Checked with GHC 9.6.6. Old files left as they were; fixes are only written down
   processes. Layer 4 (appended to that file) adds a real round trip; it prints True.
 - **core/inverse_synthesis.py** stops with a SyntaxError at line 110 (`q == state origin`).
   Not fixed here.
+
+## t8u (2026-11-30, appended)
+
+The full log is in `t8u/accuracy_notes_t8u.md`. In brief:
+
+- No Python sim suite exists in either repo, so the sims were built from the spec.
+- Five files already on main don't run, and were left as written: `carving_curving.hs`, `gyroscope_demo.hs` (no `main`), `wave_discontinuity_fix.hs` (needs `vector`), `dyadic_die.hs` (stack overflow), and `library_of_babel.hs` in qcr (parse error).
+- Stated numbers that were corrected:
+  - Grover 5x / 600,000x: actually 20.5x / 20,861.5x.
+  - Golden quantization 0.036: actually 0.0504, and binary does better at 0.0156.
+  - 40 sphere clusters: actually 7–9 or 24–27.
+- Claims that were wrong:
+  - "Gases never stable".
+  - "Powers of 5 from fifths": fifths give powers of 3.
+  - "WAV noisier".
+  - "γ irrational": that is OPEN, not shown.
+- Confirmed: γ = 0.577220665 at N = 10^5, the 176,444-byte WAV, and the Eames facts.

@@ -1,0 +1,42 @@
+== Part A: dice convolution ==
+ D_1*...*D_8: 256 outcomes, all prob = 1/256: True, total = 1 % 1
+ outcomes are exactly m/2^8, m = 0..255: True
+ bilinearity check (1/3 p + 2/3 p') * q == 1/3 p*q + 2/3 p'*q : True
+ d6*d6: 1/36 1/18 1/12 1/9 5/36 1/6 5/36 1/9 1/12 1/18 1/36
+ d6*d6 probabilities all dyadic: False
+
+== Part B: before/after split at s = 1.0 s, window w = 0.1 s ==
+ jump at split, raw splice: -0.5781
+ largest one-step change (dt = 1e-4): raw 0.5783, intermerged 0.000628
+ largest slope change per step (C1 test): raw 5789.1, intermerged 0.0200
+ matrix M[k][m], k = blend level 0..4 (rows), m = time step across window (cols):
+   -0.588  -0.309  -0.000   0.309   0.588
+   -0.493  -0.342  -0.145   0.085   0.323
+   -0.399  -0.376  -0.289  -0.139   0.059
+   -0.304  -0.409  -0.434  -0.364  -0.205
+   -0.210  -0.442  -0.578  -0.588  -0.470
+ diagonal (the crossing path): -0.588 -0.342 -0.289 -0.364 -0.470
+
+== Part C: carving (polyline) vs curving (Catmull-Rom) ==
+ control points 17 (3 strokes chained), curve samples 385
+ max turn at a joint, polyline: 132.4 deg (a corner: does not shrink)
+ spline,   24 samples/segment: max turn between samples 23.617 deg
+ spline,  240 samples/segment: max turn between samples 2.419 deg
+ spline, 2400 samples/segment: max turn between samples 0.245 deg
+ (spline turn shrinks ~10x per 10x refinement: tangent is continuous, i.e. C1)
+                                 ##                         
+                                ## #                        
+                                #  #                        
+                                # ##                        
+                               #  #                         
+                               #  #                         
+                               # ##                         
+             #                 # #              ##          
+         #########             # #           ########       
+       ###       ###           ##           ##       ##     
+     ###           ###         ##          ##   #######     
+     ##             ###        #          #######           
+      ###         ##  #       ##        #####               
+        ####    ##    #      ###       ##    ##      ####   
+           #####      #######  #########       #######      
+                                                            

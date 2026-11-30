@@ -84,3 +84,29 @@ Every program above runs as-is except three. `double_imaginary.hs` (`:*` typo) a
 `imaginary_computer.hs` (`fixpoint` needs `Eq a =>`) do not compile yet; the small fixes
 are in `accuracy_notes.md`, not applied (old files stay as written).
 `core/inverse_synthesis.py` has a syntax error at line 110. Not fixed here.
+
+## t8u additions (2026-11-30, appended; provisional, NOT PUBLISHED)
+
+The same `t8u/` folder is also in arccoxx/quantum-computing-resolved, byte-identical. Run with `cd t8u && runghc <file>.lhs`.
+
+| File | What it does |
+|------|-------------|
+| `t8u/README_t8u.md` | Folder index |
+| `t8u/CLAIMS_t8u.md` | Biggest claims first, with verdicts; what they refute; implications; stacking on Powers of Ten |
+| `t8u/SimSuite.lhs` | 7 simulations: Grover 20.5x / 20,861.5x, quantization 0.0504, qudits, traversal, sphere 7-9 / 24-27, JI WAV 176,444 B, gamma 0.577220665; Banach check |
+| `t8u/DyadicDie.lhs` | Dice convolution giving the dyadic distribution; before x after blend matrix (C1); Catmull-Rom cursive |
+| `t8u/Gyroscope.lhs` | 1000-step rigid body: major-axis self-stabilisation 87.14 -> 0.06 deg; coupled rotors lock at 30 deg; pen trace |
+| `t8u/WaveFix.lhs` | Soft non-integer quantizer (d = 1/phi), matrix band, twice-generative O(1) table, CFL demo |
+| `t8u/LiterateMath.lhs` | List 4: analytic signal, quadratic fixed points, Born rule, arcs, reversibility, dyadic vs logistic, log2 5, JI, n-TET, MP3/MP4/WAV, Gibbs |
+| `t8u/continuum_brief_t8u.md` | Continuum and remission; biology-as-remission as SPECULATIVE metaphor, with standard science beside it |
+| `t8u/powers_of_ten_t8u.md` | Eames 1977 checked (10^-16 to 10^24 m, 10 s out / 2 s in); decimation; fifths = powers of 3 |
+| `t8u/formal_proofs_t8u.md` | Proof scaffolding: checked / paper / target / open |
+| `t8u/accuracy_notes_t8u.md` | t8u failures, retries, ambiguities, corrections |
+| `t8u/make_figures.py` | Plots the CSVs |
+| `t8u/figures/FIGURES.md` | Captions, takeaways, what we can do now |
+| `t8u/figures/grover_ratio.png` | Real Grover ratio vs the stated numbers |
+| `t8u/figures/gamma_convergence.png` | gamma error tracks 1/(2N) |
+| `t8u/figures/gyro_trace.png` | Gyro pen trace settling |
+| `t8u/outputs/*.out` | Raw program outputs |
+| `t8u/outputs/grover.csv`, `gamma.csv`, `cursive.csv`, `gyro_trace.csv` | Data for the figures |
+| `t8u/outputs/just_intonation.wav` | 2 s JI sequence 1:1 3:2 5:3 7:4 2:1 on 220 Hz |

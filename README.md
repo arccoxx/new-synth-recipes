@@ -1,5 +1,29 @@
 # new-synth-recipes
 
+> **t8u update, 2026-11-30 (provisional, NOT PUBLISHED). Biggest claims first, each with its verdict.**
+> Details, numbers and sources: `t8u/CLAIMS_t8u.md`. Every number came from a `runghc` run.
+
+### t8u biggest claims (verdict-labelled)
+
+1. **Grover**: query speedup 20.5x at 10 qubits, 20,861.5x at 30. It grows as (2/pi) sqrt N. The quadratic speedup is TRUE. The stated 5x and 600,000x, and the older ~500x and ~650,000x in the quantum-computing-resolved README, are FALSE. Simulating Grover classically is slower than plain search (k x N > N/2), so "speedups on classical matrices" is FALSE.
+2. **Euler-Mascheroni**: H_N - ln N = 0.577220665 at N = 100,000. The error is 1/(2N) = 5e-6. TRUE. Whether gamma is irrational is OPEN.
+3. **Golden-ratio residual quantization**: 0.0504 mean error, not 0.036 (0.0365 is only the ideal). Binary steps reach 0.0156. "0.036" was not reproduced, and "golden beats binary" is FALSE.
+4. **Qudit entropy n log2 L**: 2.0000 / 3.1699 / 6.9658 bits. TRUE (it is just the maximum-entropy count).
+5. **Before/after traversal**: about 686 ns per traversal at 1000 links over 50,000 events, flat from 10 to 1000 links. TRUE.
+6. **Sphere locking at 30 deg, 300 particles**: 7-9 clusters (bounded confidence) or 24-27 (leader clustering), not 40. "40" is FALSE.
+7. **JI WAV**: 2.0 s, 176,444 bytes (176,400 data + 44 header). TRUE.
+8. **Dyadic die**: convolving dyadic coins gives exactly the uniform distribution on m/2^n, and convolution is bilinear. TRUE.
+9. **Before/after discontinuity**: the jump of 0.578 becomes a C1 blend (largest step 0.000628). TRUE. "Holographic" is SPECULATIVE.
+10. **Gyroscope**: spin goes from 87.14 to 0.06 deg off the max-inertia axis in 1000 damped steps. TRUE (major-axis rule).
+11. **Soft non-integer quantizer, O(1) twice-generative lookup, CFL (stable iff C <= 1)**: all TRUE.
+
+**What they refute.** They refute that quantization needs integer bins, and that a split must leave a jump. They do NOT refute that quantum advantage needs quantum hardware.
+**Implications.** Benchmark speedups against sqrt N. Use soft quantizers and C1 blends at every split.
+**Stacking theory.** The mapping of dyadic, fifth, JI, tempo, resolution, mode, super-mode, continuum and intelligence onto the Eames 10^-16 to 10^24 m ladder is SPECULATIVE. The table is in `t8u/CLAIMS_t8u.md`. The one exact bridge is that one decade = log2 10 = 3.32 octaves.
+
+> *(End of t8u block. The original README continues below, unchanged.)*
+
+
 Synthetic search space sampling, inverse program synthesis, erotetic cycling on bit strings, Kolmogorov complexity / minimum description length inversion, continuum synthesis recipes.
 
 ## Core thesis

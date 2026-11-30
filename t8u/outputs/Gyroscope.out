@@ -1,0 +1,43 @@
+== Part 1: torque-free spin, 1000 RK4 steps, h = 0.02 s ==
+ axis 1 (min I): max wander 1.15 deg, energy drift 2.1e-14, |L| drift 2.4e-14 -> stable
+ axis 2 (mid I): max wander 89.91 deg, energy drift 6.8e-12, |L| drift 3.4e-12 -> UNSTABLE (tumbles)
+ axis 3 (max I): max wander 0.81 deg, energy drift 1.7e-13, |L| drift 6.7e-14 -> stable
+
+== Part 2: internal damping g = 0.05, 1000 RK4 steps, h = 0.05 s ==
+ step    0: angle(w, axis 3) =  87.14 deg, E = 0.50625 (floor 0.17208), |L| drift 0.0e0
+ step  100: angle(w, axis 3) =  86.30 deg, E = 0.50293 (floor 0.17208), |L| drift 7.6e-11
+ step  250: angle(w, axis 3) =  89.11 deg, E = 0.49586 (floor 0.17208), |L| drift 3.7e-10
+ step  500: angle(w, axis 3) =  86.78 deg, E = 0.47640 (floor 0.17208), |L| drift 8.9e-10
+ step  750: angle(w, axis 3) =  82.91 deg, E = 0.44285 (floor 0.17208), |L| drift 1.5e-9
+ step 1000: angle(w, axis 3) =  83.34 deg, E = 0.39432 (floor 0.17208), |L| drift 2.3e-9
+ energy never increases: True
+
+== Part 2: internal damping g = 0.50, 1000 RK4 steps, h = 0.05 s ==
+ step    0: angle(w, axis 3) =  87.14 deg, E = 0.50625 (floor 0.17208), |L| drift 0.0e0
+ step  100: angle(w, axis 3) =  76.14 deg, E = 0.39369 (floor 0.17208), |L| drift 2.4e-9
+ step  250: angle(w, axis 3) =  75.83 deg, E = 0.24766 (floor 0.17208), |L| drift 2.5e-9
+ step  500: angle(w, axis 3) =   9.86 deg, E = 0.17322 (floor 0.17208), |L| drift 2.4e-9
+ step  750: angle(w, axis 3) =   0.89 deg, E = 0.17209 (floor 0.17208), |L| drift 2.4e-9
+ step 1000: angle(w, axis 3) =   0.06 deg, E = 0.17208 (floor 0.17208), |L| drift 2.4e-9
+ energy never increases: True
+
+== Part 3: two coupled rotors, 1000 steps, h = 0.1 s ==
+ K = 0.020: final phase difference -57.28 deg (wrapped), unwrapped 11.6 rad, predicted lock none (drifts)
+ K = 0.100: final phase difference 30.00 deg (wrapped), unwrapped 0.5 rad, predicted lock 30.00 deg
+ K = 0.300: final phase difference 9.59 deg (wrapped), unwrapped 0.2 rad, predicted lock 9.59 deg
+
+== Part 4: trace (ASCII, 72 cols) ==
+                                                                        
+                                                                        
+                                                                        
+                                                                        
+                                                                        
+       ***                       *                                      
+    ***  **                 ***************            ************     
+          **             ***              **************                
+           **           **                                              
+            *         ***                                               
+            **       **                                                 
+             *     ***                                                  
+             *******                                                    
+                                                                        

@@ -1,0 +1,75 @@
+seed = 20261130
+== Sim 1: Grover (one marked item, N = 2^n) ==
+ n | quantum k | P(success) | classical (N+1)/2 | ratio | N/k | sqrt N
+ 2 |         1 | 1.000000 |               2.5 |       2.5 |       4.0 |      2.0
+ 4 |         3 | 0.961319 |               8.5 |       2.8 |       5.3 |      4.0
+ 6 |         6 | 0.996586 |              32.5 |       5.4 |      10.7 |      8.0
+ 8 |        12 | 0.999947 |             128.5 |      10.7 |      21.3 |     16.0
+10 |        25 | 0.999461 |             512.5 |      20.5 |      41.0 |     32.0
+12 |        50 | 0.999945 |            2048.5 |      41.0 |      81.9 |     64.0
+14 |       100 | 1.000000 |            8192.5 |      81.9 |     163.8 |    128.0
+16 |       201 | 0.999988 |           32768.5 |     163.0 |     326.0 |    256.0
+18 |       402 | 0.999998 |          131072.5 |     326.1 |     652.1 |    512.0
+20 |       804 | 1.000000 |          524288.5 |     652.1 |    1304.2 |   1024.0
+22 |      1608 | 1.000000 |         2097152.5 |    1304.2 |    2608.4 |   2048.0
+24 |      3216 | 1.000000 |         8388608.5 |    2608.4 |    5216.8 |   4096.0
+26 |      6433 | 1.000000 |        33554432.5 |    5216.0 |   10432.0 |   8192.0
+28 |     12867 | 1.000000 |       134217728.5 |   10431.2 |   20862.3 |  16384.0
+30 |     25735 | 1.000000 |       536870912.5 |   20861.5 |   41723.0 |  32768.0
+ state-vector check n=10: formula P=0.999461, full sim P=0.999461
+ state-vector check n=12: formula P=0.999945, full sim P=0.999945
+ Classical COST of simulating it: k iterations x N amplitudes.
+ n=30: k*N = 2.763e13 amplitude updates vs N/2 = 5.369e8 brute-force checks
+
+== Sim 2: residual quantization, x ~ U[0,1), 100000 samples ==
+ 1 stage, centre 0.5   : mean |err| = 0.2501 (theory 0.2500)
+ 1 stage, centre 0.618 : mean |err| = 0.2640 (theory 0.2639)
+ 5 stages golden phi^-k: mean |err| = 0.0504, distinct codes 24 (4.58 bits)
+ 5 stages binary 2^-k  : mean |err| = 0.0156, distinct codes 32 (5.00 bits)
+ last golden step / 4 = 0.0365 (mean error of a uniform residual)
+
+== Sim 3: n-way qudit entropy (equal superposition, Born rule) ==
+ L=2 n=2: outcomes      4, H = 2.0000 bits, n*log2 L = 2.0000
+ L=3 n=2: outcomes      9, H = 3.1699 bits, n*log2 L = 3.1699
+ L=5 n=3: outcomes    125, H = 6.9658 bits, n*log2 L = 6.9658
+ L=2 n=10: outcomes   1024, H = 10.0000 bits, n*log2 L = 10.0000
+ L=7 n=4: outcomes   2401, H = 11.2294 bits, n*log2 L = 11.2294
+ non-uniform qutrits (0.7,0.2,0.1), n=3: H = 3.4703 < 3*log2 3 = 4.7549
+
+== Sim 4: before/after traversal, 50000 events ==
+ event span: t[0] = 0.483, t[49999] = 49896.2
+ links    10:  200000 traversals, all after>=before: True, round-trip ok: True, 670 ns/traversal
+ links   100:  200000 traversals, all after>=before: True, round-trip ok: True, 683 ns/traversal
+ links  1000:  200000 traversals, all after>=before: True, round-trip ok: True, 686 ns/traversal
+ links 10000:  200000 traversals, all after>=before: True, round-trip ok: True, 938 ns/traversal
+ contrast, list lookup over 1000 links: 6205 ns/traversal
+
+== Sim 5: 300 points on the unit sphere, 30 degree locking ==
+ seed 20261130: (a) HK locking -> 9 clusters after 300 steps; (b) leader clustering -> 26 clusters
+ seed 20261131: (a) HK locking -> 7 clusters after 13 steps; (b) leader clustering -> 24 clusters
+ seed 20261132: (a) HK locking -> 9 clusters after 11 steps; (b) leader clustering -> 27 clusters
+ reference: sphere area / 30-degree cap area = 14.9
+
+== Sim 6: just-intonation WAV ==
+ samples 88200, data bytes 176400, file bytes 176444 (= 176.4 kB, 172.3 KiB)
+ 1:1 -> 220.00 Hz, 0.00 cents (12-TET +0.00), pair with 220 Hz repeats every 4.55 ms
+ 3:2 -> 330.00 Hz, 701.96 cents (12-TET +1.96), pair with 220 Hz repeats every 9.09 ms
+ 5:3 -> 366.67 Hz, 884.36 cents (12-TET -15.64), pair with 220 Hz repeats every 13.64 ms
+ 7:4 -> 385.00 Hz, 968.83 cents (12-TET -31.17), pair with 220 Hz repeats every 18.18 ms
+ 2:1 -> 440.00 Hz, 1200.00 cents (12-TET +0.00), pair with 220 Hz repeats every 4.55 ms
+
+== Sim 7: Euler-Mascheroni gamma from H_N - ln N ==
+ N=     10: H-lnN = 0.626383161, minus gamma = 4.917e-2, bound (4.545455e-2, 5.000000e-2) holds: True, EM-corrected err 8.3e-7
+ N=    100: H-lnN = 0.582207332, minus gamma = 4.992e-3, bound (4.950495e-3, 5.000000e-3) holds: True, EM-corrected err 8.3e-11
+ N=   1000: H-lnN = 0.577715582, minus gamma = 4.999e-4, bound (4.995005e-4, 5.000000e-4) holds: True, EM-corrected err 4.3e-15
+ N=  10000: H-lnN = 0.577265664, minus gamma = 5.000e-5, bound (4.999500e-5, 5.000000e-5) holds: True, EM-corrected err 2.3e-15
+ N= 100000: H-lnN = 0.577220665, minus gamma = 5.000e-6, bound (4.999950e-6, 5.000000e-6) holds: True, EM-corrected err -2.0e-14
+ N=1000000: H-lnN = 0.577216165, minus gamma = 5.000e-7, bound (4.999995e-7, 5.000000e-7) holds: True, EM-corrected err 4.9e-14
+
+== Banach bound check: T x = 1/(1+x), x0 = 1, k = 4/9 ==
+ n= 1: |x_n - x*| = 1.180e-1 <= bound 4.000e-1 : True
+ n= 2: |x_n - x*| = 4.863e-2 <= bound 1.778e-1 : True
+ n= 5: |x_n - x*| = 2.649e-3 <= bound 1.561e-2 : True
+ n=10: |x_n - x*| = 2.157e-5 <= bound 2.707e-4 : True
+ n=20: |x_n - x*| = 1.426e-9 <= bound 8.139e-8 : True
+ n=30: |x_n - x*| = 9.426e-14 <= bound 2.448e-11 : True
