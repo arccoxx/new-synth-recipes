@@ -27,3 +27,34 @@ The bounded machine (Int64) and the compactified machine (Inf)
 are the same machine at different resolutions of honesty.
 The paradox of "past the computable" doesn't break anything —
 it just changes which door you walk through.
+
+## Corrections, 2026-11-30 (appended; nothing above removed; NOT PUBLISHED)
+
+Checked with GHC 9.6.6. Old files left as they were; fixes are only written down here.
+
+- **double_imaginary.hs `mulDI` does not match its own table.** With i^2 = -1, j^2 = i, ij = ji
+  (so j^4 = -1, the algebra R[j]/(j^4+1), basis 1, j, i = j^2, ij = j^3), the product
+  (a+bi+cj+dij)(e+fi+gj+hij) is:
+  - 1 : ae - bf - ch - dg
+  - i : af + be + cg - dh
+  - j : ag + ce - bh - df
+  - ij: ah + de + bg + cf
+  The old code has `c*g*0` (should send cg to the i slot, since j*j = i) and other slots off.
+  Its comment also says i and j anticommute like quaternions; that clashes with j^2 = i
+  (if ij = -ji then i = j^2 commutes with j, so ij = ji, so ij = 0). The commutative table is
+  the consistent one. Used in the new files; they print j*j = i and i*i = -1.
+  Honest note: R[j]/(j^4+1) splits as C x C, so it has zero divisors. Not a field.
+- **double_imaginary.hs does not compile:** `checkI` uses `:*`; the constructor is `:+`.
+  With `((-1.0) :+ 0.0)` it compiles and prints `True`.
+- **imaginary_computer.hs does not compile:** `fixpoint :: (a -> a) -> a -> a` uses `==`;
+  needs `Eq a =>`. With that one change it runs, and shows three more things:
+  - Layer 1: `boundedStep 9223372036854775806` prints 9223372036854775807 (max), not the wrap.
+    The wrap needs one more step from max.
+  - Layer 2: 1e308 + 1 rounds back to 1e308 in Double, so the trajectory never reaches Inf.
+    Needs a multiply (e.g. x*10) to cross 1.8e308.
+  - Layer 3: x0 = 0 is a fixed point of 0.5x + 0.5x + 0.01 sin x, so the chain stays at 0
+    and `autoSignal` is False. Start off zero to see it move.
+- **transistor_circuit.hs runs** but its 5 steps decay to NUL characters after step 1.
+  One run looked hung for >60 s; a rerun finished in 0.3 s. Cause not found. Logged.
+- **os_brain_image.hs `loadImage`** ignores its coordinates and does not restore memory or
+  processes. Layer 4 (appended to that file) adds a real round trip; it prints True.
