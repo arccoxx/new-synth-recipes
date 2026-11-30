@@ -58,3 +58,5 @@ Checked with GHC 9.6.6. Old files left as they were; fixes are only written down
   One run looked hung for >60 s; a rerun finished in 0.3 s. Cause not found. Logged.
 - **os_brain_image.hs `loadImage`** ignores its coordinates and does not restore memory or
   processes. Layer 4 (appended to that file) adds a real round trip; it prints True.
+- **core/inverse_synthesis.py** stops with a SyntaxError at line 110 (`q == state origin`).
+  Not fixed here.
