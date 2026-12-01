@@ -77,3 +77,9 @@ The full log is in `t8u/accuracy_notes_t8u.md`. In brief:
   - "WAV noisier".
   - "γ irrational": that is OPEN, not shown.
 - Confirmed: γ = 0.577220665 at N = 10^5, the 176,444-byte WAV, and the Eames facts.
+
+## t10u (2026-11-30): inverse_synthesis.py retirement
+- `core/inverse_synthesis.py` line 110 `state origin` is a SyntaxError. Confirmed live with `py_compile`.
+- Disposition: RETIRED, not deleted. `core/inverse_synthesis_fixed.py` is the same file with line 110 changed to `state.origin` (1-line diff). It compiles, the `__main__` demo exits 0, and the cycle self-check passes.
+- Behaviour note: the demo's `ask` lambda never repeats a question, so `cycle_closed` is always False at depth 12.
+- `test_suite.py` is stale against `core/` and fails with NameError (`midpoint`). It is not edited.

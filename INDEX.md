@@ -110,3 +110,17 @@ The same `t8u/` folder is also in arccoxx/quantum-computing-resolved, byte-ident
 | `t8u/outputs/*.out` | Raw program outputs |
 | `t8u/outputs/grover.csv`, `gamma.csv`, `cursive.csv`, `gyro_trace.csv` | Data for the figures |
 | `t8u/outputs/just_intonation.wav` | 2 s JI sequence 1:1 3:2 5:3 7:4 2:1 on 220 Hz |
+
+## t10u: `core/inverse_synthesis.py` formally retired (2026-11-30, appended; provisional, NOT PUBLISHED)
+
+- **Status:** `core/inverse_synthesis.py` is **RETIRED**. It stays in the repo, unchanged, as the historical record (append-only rule: no lines deleted).
+- **Why:** line 110 reads `if q == state origin or q in seen:`, which is a `SyntaxError` (a missing `.`). Checked live with `python3 -m py_compile` (Python 3, box).
+- **Replacement:** `core/inverse_synthesis_fixed.py` is a byte-for-byte copy with one change on line 110: `state origin` became `state.origin`. Nothing else changed (`diff` shows exactly 1 line).
+- **Checks run on the replacement:** it compiles; `python3 core/inverse_synthesis_fixed.py` runs 6 rounds with exit 0; `erotetic_cycle` closes on a 3-cycle a→b→c→a at depth 3 and an open chain stays open at depth 5.
+- **Still open (logged, not fixed):**
+  - The demo in `run_round` asks `"what does '{q}' depend on?"`. That always makes a new, longer string, so the cycle can never close, and every round prints `cycle_closed=False @ depth 12`. This is a design issue, not a syntax error.
+  - `test_suite.py` imports names that `core/` does not define (`midpoint`, `just_interval`, `cf_approximation`, `invert_bitstring`). It fails even with the fixed module, with `NameError: name 'midpoint' is not defined`. It is out of date with `core/`.
+
+| File | What it is |
+|---|---|
+| `core/inverse_synthesis_fixed.py` | Working copy of the retired `core/inverse_synthesis.py` (line 110 fixed: `state.origin`) |
